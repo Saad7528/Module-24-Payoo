@@ -13,12 +13,13 @@ document.getElementById('cashOut-btn')
     console.log(amount)
 
     // 3- get the current balance, validate, convert to number.
-    const currentBalance = document.getElementById('balance')
-    const tBalance = currentBalance.innerText;
-    console.log(tBalance)
+    // const currentBalance = document.getElementById('balance')
+    // const tBalance = currentBalance.innerText;
+    // console.log(tBalance)
 
+    const currentBalance = getBalance()
     // 4- Calculate new balance
-    const cal = Number(tBalance) - Number(amount) 
+    const cal = currentBalance - Number(amount) 
     console.log(cal)
     if (cal < 0){
         alert("Balance Not Available")
@@ -28,7 +29,19 @@ document.getElementById('cashOut-btn')
     const pin = getValueFromInput('input-pin') 
     if ( pin === '1234'){
         alert('Cash Out Successful')
-        currentBalance.innerText = cal
+        setBalance(cal)
+        const history = document.getElementById('history-container')
+        const newHistory = document.createElement('div')
+        newHistory.innerHTML = `
+        <div class="transaction-card p-5 bg-base-100">
+        Cash out Money Successful ${amount}TK
+        at ${new Date()}
+        Your New Balance Is ${cal}
+        </div>
+        `;
+        history.append(newHistory)
+
+        
     }else{
         alert("Invalid Pin Number")
         return;
